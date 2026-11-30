@@ -1,6 +1,3 @@
-% =====================================================================
-%  BÁO CÁO: HỢP ĐỒNG NHÓM & GIỚI THIỆU GAME TETRIS
-% =====================================================================
 \documentclass[12pt,a4paper,oneside]{report}
 % Cỡ chữ thân bài cố định 13pt: định nghĩa lại \normalsize để mọi chỗ gọi \normalsize đều ra 13pt
 \makeatletter
@@ -105,8 +102,8 @@
 {\large KỸ NĂNG NGHỀ NGHIỆP -- SS004}\\[1.2cm]
 
 {\large\bfseries ĐỀ TÀI:}\\[6pt]
-{\LARGE\bfseries HỢP ĐỒNG NHÓM VÀ\\[4pt]
-GIỚI THIỆU GAME TETRIS}\\[1.5cm]
+{\LARGE\bfseries THỰC HÀNH LÀM VIỆC NHÓM\\[4pt]
+BẰNG GAME TETRIS}\\[1.5cm]
 
 \begin{tabular}{ll}
 \textbf{Giảng viên hướng dẫn:} & Nguyễn Văn Toàn\\[4pt]
@@ -119,7 +116,7 @@ GIỚI THIỆU GAME TETRIS}\\[1.5cm]
 \end{tabular}
 
 \vfill
-{\large TP. Hồ Chí Minh, tháng 11 năm 2026}
+{\large TP. Hồ Chí Minh, tháng 12 năm 2026}
 \end{center}
 \end{titlepage}
 
@@ -174,8 +171,9 @@ GIỚI THIỆU GAME TETRIS}\\[1.5cm]
 Báo cáo của nhóm gồm các phần sau:
 \begin{enumerate}[leftmargin=1.5cm]
     \item \textbf{Hợp đồng nhóm:} thành viên, mục tiêu, phân công, công cụ làm việc, quy định, tiêu chí đánh giá và chữ ký của tất cả thành viên.
-    \item \textbf{Các link công cụ nhóm sử dụng:} Slack, Trello, GitHub, Overleaf. Repository GitHub chỉ chứa code khởi tạo của game Tetris do giảng viên cung cấp.
+    \item \textbf{Các link công cụ nhóm sử dụng:} Slack, Trello, GitHub, Overleaf. Repository GitHub lưu mã nguồn game Tetris và báo cáo của nhóm.
     \item \textbf{Giới thiệu và hướng dẫn chơi game Tetris:} dựa trên các phiên bản Tetris thông dụng, trình bày game này ra sao, cách chơi dành cho người dùng cuối và các chức năng chính. Độ dài từ 2 đến 10 trang, viết hấp dẫn, dễ hiểu.
+    \item \textbf{Quá trình làm việc nhóm:} phân công code, các commit, Pull Request, tình trạng conflict ở tuần 2 và phân công thuyết trình ở tuần 3.
     \item \textbf{Đánh giá thực hiện hợp đồng nhóm:} đánh giá từng thành viên theo tiêu chí ở mục~\ref{sec:tieu_chi}.
 \end{enumerate}
 
@@ -184,7 +182,7 @@ Báo cáo của nhóm gồm các phần sau:
 \begin{table}[H]
 \centering
 \vspace{-0.8cm}
-\caption{Phân công nhiệm vụ các thành viên}\label{tab:phan_cong_nhiem_vu}
+\caption{Phân công nhiệm vụ các thành viên ở tuần 1}\label{tab:phan_cong_nhiem_vu}
 \renewcommand{\arraystretch}{1.45}
 \begin{tabular}{|>{\raggedright}p{3.4cm}|>{\raggedright\arraybackslash}p{9.2cm}|}
 \hline
@@ -207,7 +205,7 @@ Viết phần các chức năng chính của game; vẽ hình minh họa các ch
 \end{tabular}
 \end{table}
 
-\textbf{Thời hạn chung:} hoàn thành toàn bộ báo cáo trước 23:59 ngày 11/11/2026.
+\textbf{Thời hạn chung của tuần 1:} hoàn thành toàn bộ báo cáo trước 23:59 ngày 11/11/2026. Phân công của tuần 2 và tuần 3 được trình bày ở Chương~\ref{chap:qua_trinh}.
 
 Overleaf là bản chính của báo cáo (do Overleaf giới hạn số người được chỉnh sửa, các thành viên khác chỉ có quyền xem). Mỗi thành viên sau khi hoàn thành phần việc của mình gửi file \texttt{.tex} của phần đó qua Slack cho trưởng nhóm để đồng bộ vào Overleaf. File \texttt{hop\_dong\_nhom.tex} trên GitHub chỉ được đồng bộ một lần khi báo cáo hoàn tất.
 
@@ -229,11 +227,14 @@ Kênh trao đổi chính của nhóm; trao đổi công việc, thông báo và 
 Phân công nhiệm vụ, theo dõi trạng thái công việc và tiến độ &
 \url{https://trello.com/invite/b/6af011e459b2a704ab3a241d/ATTI8d77df4ce00143fb38765a5affeeefc69B915E21/tetris} \\ \hline
 \textbf{GitHub} &
-Quản lý mã nguồn game Tetris (hiện chỉ có code khởi tạo do giảng viên cung cấp); lưu bản báo cáo cuối cùng &
+Quản lý mã nguồn game Tetris qua branch và Pull Request; lưu bản báo cáo cuối cùng &
 \url{https://github.com/26521929-Nguyen-Thinh/The-tetris} \\ \hline
-\textbf{Overleaf} &
+\textbf{Overleaf (báo cáo)} &
 Bản chính của báo cáo (LaTeX); trưởng nhóm chỉnh sửa, các thành viên xem và góp ý &
 \url{https://www.overleaf.com/project/6af006b50925752415376809/share#0d2864ee799ce7b692dc5eb9b5288f7eee1bafbbcddd25bc} \\ \hline
+\textbf{Overleaf (slide)} &
+Project riêng để làm slide thuyết trình tuần 3 (LaTeX) &
+\url{https://www.overleaf.com/project/6b0cce066ee35ae4ed81f9c6/share#062da2a5be6f238aa9f9578538cfc1003d37b065aa42289c} \\ \hline
 \end{tabular}
 \end{table}
 
@@ -320,7 +321,6 @@ Chúng tôi thống nhất các nội dung trên và cam kết phối hợp, ho�
 
 
 \section{Giới thiệu game Tetris}
-% ---- begin Nguyen_Viet_Lam_26521077/gioi_thieu_tetris.tex ----
 % =====================================================================
 %  PHẦN: GIỚI THIỆU GAME TETRIS (lịch sử, ý tưởng game)
 %  Người viết: Nguyễn Việt Lâm
@@ -388,10 +388,8 @@ Sức hấp dẫn của Tetris nằm ở chỗ luật chơi rất ít nhưng tì
 Hơn bốn thập kỷ sau khi ra đời, Tetris vẫn được xem là một trong những trò chơi điện tử nổi tiếng và được chơi rộng rãi nhất thế giới. Game có mặt trên máy tính, máy chơi game cầm tay, máy console và điện thoại thông minh, được người chơi ở mọi lứa tuổi yêu thích. Sự thành công này cho thấy một ý tưởng đơn giản, được thiết kế khéo, có thể tồn tại lâu hơn nhiều so với những trò chơi dùng đồ họa và công nghệ phức tạp.
 
 Với nhóm chúng tôi, đây cũng là lý do Tetris là một đề tài phù hợp: luật chơi rõ ràng, dễ hình dung, nhưng khi lập trình lại chứa nhiều bài toán thú vị như điều khiển khối rơi, xoay khối, kiểm tra va chạm và xóa hàng. Phần giới thiệu này là nền tảng để các phần tiếp theo trình bày cách chơi và các chức năng chính mà game của nhóm hướng tới.
-% ---- end Nguyen_Viet_Lam_26521077/gioi_thieu_tetris.tex ----
 
 \section{Cách chơi}
-% ---- begin Thai_Tri_Nhan_26521457/cach_choi.tex ----
 % =====================================================================
 %  PHẦN: CÁCH CHƠI (luật chơi, phím điều khiển, tính điểm, cấp độ, điều kiện thua)
 %  Người viết: Thái Trí Nhân
@@ -549,10 +547,8 @@ thường hiển thị điểm số cuối cùng cùng thông báo
 \textit{Game Over}. Người chơi có thể bắt đầu một ván mới
 để tiếp tục thử thách khả năng sắp xếp khối và cải thiện
 điểm số của mình.
-% ---- end Thai_Tri_Nhan_26521457/cach_choi.tex ----
 
 \section{Các chức năng chính}
-% ---- begin Vo_Ngoc_Tho_25521792/chuc_nang_chinh.tex ----
 % =====================================================================
 %  PHẦN: CÁC CHỨC NĂNG CHÍNH CỦA GAME TETRIS
 %  Người viết: Võ Ngọc Thơ
@@ -599,10 +595,122 @@ Như được minh họa ở Hình~\ref{fig:cac_chuc_nang}, giao diện trò ch�
     \item \textbf{Tăng cấp độ (Level Progression):} Tốc độ rơi của khối tăng dần theo cấp độ (hoặc sau mỗi 10 hàng xóa được), tạo ra độ khó và áp lực thời gian tăng dần~\cite{tetris_marathon}.
     \item \textbf{Kết thúc trò chơi (Game Over / Top Out):} Trò chơi dừng lại và thông báo kết thúc khi khối gạch mới bị chồng lấn hoặc không thể xuất hiện thêm trong vùng chơi~\cite{tetris_topout}.
 \end{itemize}
-% ---- end Vo_Ngoc_Tho_25521792/chuc_nang_chinh.tex ----
 
 % --------------------------------------------------------------------
-%  CHƯƠNG 3 -- Đánh giá thực hiện hợp đồng nhóm
+%  CHƯƠNG 3 -- Quá trình làm việc nhóm (tuần 2 và tuần 3)
+% --------------------------------------------------------------------
+\chapter{Quá trình làm việc nhóm}\label{chap:qua_trinh}
+
+Số liệu Git trong chương này được tính đến commit \texttt{21d32e2} ngày 30/11/2026, theo giờ Việt Nam.
+
+\section{Tuần 2: Lập trình game}
+
+\subsection{Cách tổ chức code}
+
+Game nằm trong một file \texttt{main.py} gồm 19 hàm, viết theo hướng thủ tục và không có class tự viết. Các hàm được chia thành từng nhóm theo chức năng. Game dùng bốn module có sẵn của Python là \texttt{os}, \texttt{time}, \texttt{random} và \texttt{msvcrt}.
+
+Ở commit \texttt{3c822c4}, trưởng nhóm dựng khung \texttt{main.py} từ code mẫu của giảng viên và chia sẵn vùng code cho từng người. Mỗi thành viên làm trên branch riêng, chỉ sửa các hàm được giao, sau đó tạo Pull Request (PR) vào \texttt{main}. Một số hàm đã có trong code mẫu hoặc trong khung, các thành viên chỉnh sửa hoặc viết tiếp phần thân hàm.
+
+\subsection{Phân công code}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Phân công code ở tuần 2}\label{tab:phan_cong_code}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{8cm}|}
+\hline
+\textbf{Thành viên} & \textbf{Phần phụ trách} & \textbf{Hàm, dữ liệu} \\ \hline
+Nguyễn Thịnh & Dựng khung, kết nối các phần, merge PR &
+\texttt{initBoard}, \texttt{main} \\ \hline
+Nguyễn Việt Lâm & Khối, điều khiển, xoay &
+\texttt{blocks}, \texttt{canMove}, \texttt{block2Board}, \texttt{boardDelBlock}, \texttt{rotate}, \texttt{newBlock}, \texttt{handleKey} \\ \hline
+Trương Tấn Phát & Xóa dòng, level, tốc độ &
+\texttt{removeLine}, \texttt{getLevel}, \texttt{getSpeed} \\ \hline
+Thái Trí Nhân & Điểm, game over, chơi lại &
+\texttt{addScore}, \texttt{isGameOver}, \texttt{gameOverScreen}, \texttt{resetGame}, \texttt{nhan\_highscorePath}, \texttt{nhan\_readHighscore}, \texttt{nhan\_writeHighscore} \\ \hline
+Võ Ngọc Thơ & Giao diện & \texttt{draw} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Các commit code}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Các commit code ở tuần 2}\label{tab:commit_code}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{8.3cm}|}
+\hline
+\textbf{Thành viên} & \textbf{Commit} & \textbf{Nội dung} \\ \hline
+Nguyễn Thịnh & \texttt{3c822c4} & Dựng khung \texttt{main.py} \\ \hline
+Nguyễn Việt Lâm & \texttt{7c8c15c} & Đổi danh sách từ 16 khối thành 7 khối \\ \hline
+Nguyễn Việt Lâm & \texttt{6b98832} & Đổi \texttt{blocks[b]} thành \texttt{cur} \\ \hline
+Nguyễn Việt Lâm & \texttt{c86e6d4} & Sửa cách gán \texttt{cur} trong \texttt{newBlock} \\ \hline
+Nguyễn Việt Lâm & \texttt{4e812ae} & Xử lý các phím trong \texttt{handleKey} \\ \hline
+Nguyễn Việt Lâm & \texttt{1a840d5} & Thêm hàm \texttt{rotate} \\ \hline
+Nguyễn Việt Lâm & \texttt{796e2e9} & Sửa khối I \\ \hline
+Trương Tấn Phát & \texttt{f5821ad} & Thêm hàm \texttt{removeLine} \\ \hline
+Trương Tấn Phát & \texttt{62cd017} & Thêm hàm \texttt{getSpeed} và \texttt{getLevel} \\ \hline
+Thái Trí Nhân & \texttt{aab2fc0} & Thêm phần điểm, game over, chơi lại \\ \hline
+Võ Ngọc Thơ & \texttt{cc8770e} & Viết lại hàm \texttt{draw} \\ \hline
+\end{tabular}
+\end{table}
+
+Cả repository có 27 commit, gồm 20 commit thường và 7 merge commit. Số commit không thể hiện hết khối lượng công việc, vì vậy nhóm không dùng số liệu này để so sánh các thành viên.
+
+\subsection{Pull Request, merge và conflict}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Các Pull Request code theo thứ tự merge}\label{tab:pull_request}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.1cm}|c|}
+\hline
+\textbf{PR} & \textbf{Người tạo} & \textbf{Branch} & \textbf{Thời điểm merge} & \textbf{Merge commit} \\ \hline
+\#4 & Trương Tấn Phát & \texttt{feat/removeLine} & 10:14, 22/11/2026 & \texttt{f75955a} \\ \hline
+\#5 & Thái Trí Nhân & \texttt{feat/nhan} & 10:14, 22/11/2026 & \texttt{661c65e} \\ \hline
+\#3 & Nguyễn Việt Lâm & \texttt{feat/control} & 10:46, 22/11/2026 & \texttt{e093263} \\ \hline
+\#6 & Võ Ngọc Thơ & \texttt{feat/ui} & 09:59, 24/11/2026 & \texttt{e0779ad} \\ \hline
+\end{tabular}
+\end{table}
+
+Lịch sử Git không ghi nhận conflict nào. Khi dựng lại cả 7 lần merge, Git đều tự gộp được và cho kết quả giống hệt merge commit thật. Nhóm tránh được conflict nhờ chia vùng code từ đầu, mỗi người làm trên branch riêng và chỉ sửa phần của mình.
+
+Sau khi PR \#4 và \#5 được merge, Nguyễn Việt Lâm gộp \texttt{main} mới vào \texttt{feat/control} ở commit \texttt{c0ec0c2}, rồi PR \#3 mới được merge. Đây là một lần đồng bộ branch, không phải một lần xử lý conflict.
+
+\section{Tuần 3: Chuẩn bị thuyết trình}
+
+Nhóm thuyết trình ngày 05/12/2026 trong 12 -- 15 phút. Nội dung tập trung vào quá trình làm việc nhóm, có minh chứng trên Git, Trello và Slack. Slide gồm khoảng 10 trang, viết hoàn toàn bằng LaTeX trong file \texttt{slide.tex}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Phân công nhiệm vụ ở tuần 3}\label{tab:phan_cong_tuan_3}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{5.3cm}|}
+\hline
+\textbf{Thành viên} & \textbf{Việc chính} & \textbf{Trong buổi báo cáo} \\ \hline
+Nguyễn Thịnh & Duyệt lần cuối slide và báo cáo, đồng bộ lên GitHub & Nhắc lịch, hỗ trợ trả lời câu hỏi \\ \hline
+Nguyễn Việt Lâm & Thuyết trình & Trình bày phần Võ Ngọc Thơ làm \\ \hline
+Trương Tấn Phát & Làm slide về nhóm, cách làm việc, quá trình thực hiện và cấu trúc game & Bấm máy \\ \hline
+Thái Trí Nhân & Thuyết trình & Trình bày phần Trương Tấn Phát làm \\ \hline
+Võ Ngọc Thơ & Làm slide về phân công code, minh chứng làm việc nhóm và tổng kết & Canh giờ \\ \hline
+\end{tabular}
+\end{table}
+
+Phát và Thơ làm slide trên project Overleaf riêng (Bảng~\ref{tab:cong_cu_lam_viec}), sau đó trưởng nhóm đồng bộ lên GitHub.
+
+Các mốc của tuần 3:
+\begin{itemize}
+    \item \textbf{23:59 ngày 02/12/2026:} hạn hoàn thành slide.
+    \item \textbf{03/12/2026:} duyệt lần cuối sau đó nộp slide, báo cáo.
+    \item \textbf{05/12/2026:} thuyết trình, cả nhóm có mặt và cùng tham gia.
+\end{itemize}
+
+% --------------------------------------------------------------------
+%  CHƯƠNG 4 -- Đánh giá thực hiện hợp đồng nhóm
 % --------------------------------------------------------------------
 \chapter{Đánh giá thực hiện hợp đồng nhóm}
 
@@ -627,8 +735,7 @@ Làm việc nhóm     & Tốt & Tốt & Tốt & Tốt & Tốt \\ \hline
 \begin{thebibliography}{99}
 \addcontentsline{toc}{chapter}{NGUỒN THAM KHẢO}
 \small
-% ---- begin Nguyen_Viet_Lam_26521077/nguon_tham_khao.tex ----
-% Các \bibitem phần giới thiệu, được \input trong thebibliography ở main.tex
+% Các \bibitem phần giới thiệu
 % Người viết: Nguyễn Việt Lâm
 
 \bibitem{tetris_wiki} Wikipedia, ``Tetris'' (truy cập ngày 08/11/2026).
@@ -644,9 +751,7 @@ Làm việc nhóm     & Tốt & Tốt & Tốt & Tốt & Tốt \\ \hline
 
 \bibitem{tetris_myjoy} MyJoyOnline, ``Tetris: the Soviet mind game that took over the world''.\\ 
 \url{https://www.myjoyonline.com/tetris-the-soviet-mind-game-that-took-over-the-world/}
-% ---- end Nguyen_Viet_Lam_26521077/nguon_tham_khao.tex ----
-% ---- begin Thai_Tri_Nhan_26521457/nguon_tham_khao.tex ----
-% Các \bibitem phần cách chơi, được \input trong thebibliography ở main.tex
+% Các \bibitem phần cách chơi
 % Người viết: Thái Trí Nhân
 
 \bibitem{tetris_official}
@@ -678,16 +783,13 @@ Tetris Wiki, ``Lock delay''
 Tetris Wiki, ``Top out''
 (truy cập ngày 11/11/2026).\\
 \url{https://tetris.wiki/Top_out}
-% ---- end Thai_Tri_Nhan_26521457/nguon_tham_khao.tex ----
-% ---- begin Vo_Ngoc_Tho_25521792/nguon_tham_khao.tex ----
-% Các \bibitem phần chức năng chính, được \input trong thebibliography ở main.tex
+% Các \bibitem phần chức năng chính
 % Người viết: Võ Ngọc Thơ
 
 \bibitem{tetris_marathon}
 Tetris Wiki, ``Marathon''
 (truy cập ngày 11/11/2026).\\
 \url{https://tetris.wiki/Marathon}
-% ---- end Vo_Ngoc_Tho_25521792/nguon_tham_khao.tex ----
 
 \end{thebibliography}
 
