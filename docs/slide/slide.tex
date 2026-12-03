@@ -16,6 +16,7 @@
 \usetheme{Madrid}
 \usecolortheme{default}
 \usepackage{tikz}
+\usepackage{qrcode}
 \graphicspath{{imgs/}}
 
 % ---------- Thông tin chung ----------
@@ -31,6 +32,13 @@
     \fill[structure.fg] ([xshift=0.6cm]current page.north west)
       rectangle ([xshift=0.9cm]current page.south west);
   \end{tikzpicture}}
+
+% QR dẫn đến repo GitHub, kèm nhãn nhỏ bên dưới
+\newcommand{\qrgithub}{%
+  \begin{tabular}[b]{@{}c@{}}
+    \qrcode[height=1.5cm]{https://github.com/26521929-Nguyen-Thinh/The-tetris}\\[-2pt]
+    {\tiny Github repo}
+  \end{tabular}}
 
 \begin{document}
 
@@ -70,7 +78,7 @@
                           & Võ Ngọc Thơ -- 25521792\\[2pt]
         \textbf{Lớp:} & SS004.R11\\
       \end{tabular}\hfill
-      {\tiny TP. Hồ Chí Minh, tháng 12 năm 2026}
+      \qrgithub
     \end{minipage}
     \end{column}
   \end{columns}
@@ -280,8 +288,9 @@
         {\fontsize{36}{40}\selectfont\bfseries\usebeamercolor[fg]{structure} Cảm ơn\par}
         \vspace{0.1cm}
         {\normalsize thầy và các bạn đã lắng nghe!\par}
+        {\small\itshape Nhóm 05 -- SS004.R11\par}
         \vfill
-        {\small Nhóm 05 -- SS004.R11\par}
+        \qrgithub
       \end{minipage}
     \end{column}
     \begin{column}{0.48\textwidth}
