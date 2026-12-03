@@ -1,0 +1,294 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[
+    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{tikz}
+\graphicspath{{imgs/}}
+
+% ---------- Thông tin chung ----------
+\title[Tetris]{Thực hành làm việc nhóm bằng game Tetris}
+\subtitle{Báo cáo môn Kỹ năng nghề nghiệp -- SS004}
+\author[Nhóm 05]{Nhóm: 05}
+\institute{SS004.R11}
+\date{\today}
+
+% Thanh dọc màu xanh lệch về bên trái (dùng cho trang bìa và trang cuối)
+\newcommand{\thanhdoc}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[structure.fg] ([xshift=0.6cm]current page.north west)
+      rectangle ([xshift=0.9cm]current page.south west);
+  \end{tikzpicture}}
+
+\begin{document}
+
+% ========================== PHAN CUA PHAT ========================
+
+% --- SLIDE 1: TRANG BIA ---
+\begin{frame}[plain]
+  \thanhdoc
+  \begin{columns}[c]
+    \begin{column}{0.06\textwidth}\end{column}
+    \begin{column}{0.9\textwidth}
+    % minipage cao cố định để \vfill đẩy khối tên đề tài vào giữa, phần thành viên xuống đáy
+    \begin{minipage}[c][0.9\textheight][t]{\linewidth}
+      \includegraphics[height=0.8cm]{Logo_UIT.jpg}\hspace{0.2cm}%
+      \parbox[b]{10cm}{\tiny
+        ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\
+        \textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN}\\
+        Khoa Khoa học Máy tính}\par
+      \vfill
+
+      {\footnotesize\bfseries\usebeamercolor[fg]{structure} ĐỀ TÀI\par}
+      \vspace{0.05cm}
+      {\huge\bfseries\usebeamercolor[fg]{structure}
+        THỰC HÀNH LÀM VIỆC NHÓM\\
+        BẰNG GAME TETRIS\par}
+      \vspace{0.1cm}
+      {\footnotesize Báo cáo môn Kỹ năng nghề nghiệp -- SS004\par}
+      \vfill
+
+      \scriptsize
+      \begin{tabular}[b]{@{}ll@{}}
+        \textbf{Giảng viên hướng dẫn:} & Nguyễn Văn Toàn\\[2pt]
+        \textbf{Nhóm 05:} & Nguyễn Thịnh -- 26521929 (nhóm trưởng)\\
+                          & Nguyễn Việt Lâm -- 26521077\\
+                          & Trương Tấn Phát -- 26521563\\
+                          & Thái Trí Nhân -- 26521457\\
+                          & Võ Ngọc Thơ -- 25521792\\[2pt]
+        \textbf{Lớp:} & SS004.R11\\
+      \end{tabular}\hfill
+      {\tiny TP. Hồ Chí Minh, tháng 12 năm 2026}
+    \end{minipage}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 2: GIOI THIEU ---
+\begin{frame}{Giới thiệu game}
+\begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+        \begin{itemize}
+            \item \textbf{Tetris} là trò chơi xếp hình, trong đó người chơi điều khiển các khối hình rơi từ phía trên màn hình.
+            
+            \item \textbf{Mục tiêu:} Sắp xếp các khối để tạo thành những hàng ngang hoàn chỉnh và ghi điểm.
+            
+            \item \textbf{Cách chơi:} Di chuyển, xoay và thả nhanh các khối để tối ưu vị trí sắp xếp.
+            
+            \item \textbf{Thử thách:} Tốc độ rơi tăng theo cấp độ; trò chơi kết thúc khi các khối chạm đến vị trí không thể sinh khối mới.
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{phat_minhhoa.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 3: CHUC NANG CHINH ---
+\begin{frame}{Các chức năng chính}
+    \begin{enumerate}
+        \item \textbf{Khởi tạo:}
+        Tạo bàn chơi và sinh khối Tetris ngẫu nhiên.
+        
+        \item \textbf{Giao diện:}
+        Hiển thị bàn chơi, điểm số, cấp độ và số hàng đã xóa.
+        
+        \item \textbf{Điều khiển:}
+        Di chuyển, xoay và thả khối bằng bàn phím.
+    
+        \item \textbf{Xử lý bàn chơi:}
+        Kiểm tra va chạm, cố định khối và xóa hàng đầy.
+    
+        \item \textbf{Điểm số và cấp độ:}
+        Tính điểm, tăng cấp độ và điều chỉnh tốc độ rơi.
+    
+        \item \textbf{Kết thúc trò chơi:}
+        Kiểm tra Game Over, lưu điểm cao nhất và hỗ trợ chơi lại.
+    \end{enumerate}
+\end{frame}
+
+% --- SLIDE 4: CAC HAM CHINH ---
+
+\begin{frame}{Các hàm chính}
+    \begin{itemize}
+        \item \textbf{Hàm khởi tạo:}
+        \textit{initBoard, newBlock}
+
+        \item \textbf{Hàm điều khiển:}
+        \textit{handleKey, canMove, rotate}
+
+        \item \textbf{Hàm xử lý bàn chơi:}
+        \textit{block2Board, boardDelBlock, removeLine}
+
+        \item \textbf{Hàm điểm số và cấp độ:}
+        \textit{addScore, getLevel, getSpeed}
+
+        \item \textbf{Hàm giao diện:}
+        \textit{draw}
+
+        \item \textbf{Hàm kết thúc và lưu điểm:}.
+        \textit{isGameOver, gameOverScreen, resetGame}
+    \end{itemize}
+\end{frame}
+
+% ==================== PHAN CUA THO (5 SLIDE) ====================
+
+% --- SLIDE 1: PHAN CONG CODE ---
+\begin{frame}{Phân công code (\texttt{main.py})}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{table}
+    \centering
+    \begin{tabular}{|l|p{3.1cm}|p{5.4cm}|l|}
+      \hline
+      \textbf{Thành viên} & \textbf{Phần phụ trách} & \textbf{Hàm, dữ liệu} & \textbf{Branch} \\
+      \hline
+      Nguyễn Thịnh & \raggedright Dựng khung, nối phần, merge PR & \raggedright \texttt{initBoard}, \texttt{main} & \texttt{main} \\
+      \hline
+      Nguyễn Việt Lâm & \raggedright Khối, điều khiển, xoay & \raggedright \texttt{blocks}, \texttt{canMove}, \texttt{block2Board}, \texttt{boardDelBlock}, \texttt{rotate}, \texttt{newBlock}, \texttt{handleKey} & \texttt{feat/control} \\
+      \hline
+      Trương Tấn Phát & \raggedright Xóa dòng, level, tốc độ & \raggedright \texttt{removeLine}, \texttt{getLevel}, \texttt{getSpeed} & \texttt{feat/removeLine} \\
+      \hline
+      Thái Trí Nhân & \raggedright Điểm, game over, chơi lại & \raggedright \texttt{addScore}, \texttt{isGameOver}, \texttt{gameOverScreen}, \texttt{resetGame} và 3 hàm phụ \texttt{nhan\_highscorePath}, \texttt{nhan\_readHighscore}, \texttt{nhan\_writeHighscore} & \texttt{feat/nhan} \\
+      \hline
+      Võ Ngọc Thơ & \raggedright Giao diện & \raggedright \texttt{draw} & \texttt{feat/ui} \\
+      \hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% --- SLIDE 2: MINH CHUNG GIT - COMMITS & PR ---
+\begin{frame}{Minh chứng Git: Commits và Pull Requests}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Tổng quan} (đến commit \texttt{21d32e2}): 27 commits (20 thường, 7 merge); tuần 2 có 11 commit code.
+        \item \textbf{Thứ tự merge 4 PR code vào \texttt{main}:}
+        \begin{itemize}
+          \item \textbf{PR \#4 (Phát):} 21/11 $\rightarrow$ 22/11 (\texttt{f75955a})
+          \item \textbf{PR \#5 (Nhân):} 21/11 $\rightarrow$ 22/11 (\texttt{661c65e})
+          \item \textbf{PR \#3 (Lâm):} 21/11 $\rightarrow$ 22/11 (\texttt{e093263})
+          \item \textbf{PR \#6 (Thơ):} 22/11 $\rightarrow$ 24/11 (\texttt{e0779ad})
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{tho_commits.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 3: MINH CHUNG GIT - QUAN LY NHANH & CONFLICT ---
+\begin{frame}{Quản lý nhánh và xử lý Conflict}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Không phát sinh conflict:} Toàn bộ 7 lần merge đều được Git tự gộp thành công.
+        \item \textbf{Nguyên nhân:} Commit \texttt{3c822c4} chia sẵn vùng hàm; mỗi người làm trên branch riêng và không sửa \texttt{main()}.
+        \item \textbf{Lưu ý commit \texttt{c0ec0c2}:} Lâm đồng bộ \texttt{main} mới vào \texttt{feat/control} sau PR \#4, \#5 — \textbf{không phải} xử lý conflict.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{tho_network.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 4: MINH CHUNG TRELLO & SLACK ---
+\begin{frame}{Minh chứng làm việc nhóm: Trello và Slack}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Quản lý tiến độ trên Trello}\\[0.2cm]
+      \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{tho_trello.png}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Trao đổi và review trên Slack}\\[0.3cm]
+\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{tho_slack.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 5: TONG KET QUA TRINH LAM VIEC NHOM ---
+\begin{frame}{Tổng kết quá trình làm việc nhóm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Điểm làm tốt}
+      \begin{itemize}
+        \item Chia phần rõ ràng theo từng hàm trước khi bắt đầu code.
+        \item Mỗi thành viên làm việc độc lập trên một branch riêng.
+        \item Đưa code vào \texttt{main} qua Pull Request và không xảy ra conflict.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Điểm cần cải thiện}
+      \begin{itemize}
+        \item Tên branch thực tế chưa khớp quy ước ban đầu (\texttt{feat/removeLine}, \texttt{feat/nhan}).
+        \item Commit message chưa đồng nhất, còn thiếu tiền tố \texttt{[Feat]}.
+        \item Các PR (\#3 -- \#6) thiếu bình luận review trực tiếp trên GitHub (bổ sung qua Slack/Trello).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ========================== TRANG CUOI ==========================
+
+% --- CAM ON + TOM TAT ---
+\newsavebox{\tomtatbox}
+\begin{frame}[plain]
+  \thanhdoc
+  % Đo khối tóm tắt trước, để cột trái cao bằng đúng khối này.
+  % Bù \medskipamount / \smallskipamount mà block (theme Madrid) tự chèn trên và dưới.
+  \sbox{\tomtatbox}{\begin{minipage}{0.48\textwidth}
+      \vspace{-\medskipamount}
+      \begin{block}{Tóm tắt}
+        \small
+        \begin{itemize}
+          \item Hoàn thành game \textbf{Tetris} bằng Python: khởi tạo, điều khiển, xóa hàng, điểm số -- cấp độ, Game Over và chơi lại.
+          \item Code chia theo hàm cho 5 thành viên, mỗi người một branch riêng.
+          \item 4 Pull Request được merge vào \texttt{main}, không phát sinh conflict.
+          \item Quản lý tiến độ trên Trello, trao đổi và review trên Slack.
+          \item Cần cải thiện: quy ước tên branch, commit message và review trên GitHub.
+        \end{itemize}
+      \end{block}
+      \vspace{-\smallskipamount}
+    \end{minipage}}
+  \begin{columns}[c]
+    \begin{column}{0.06\textwidth}\end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{minipage}[c][\dimexpr\ht\tomtatbox+\dp\tomtatbox\relax][t]{\linewidth}
+        \raggedright
+        {\fontsize{36}{40}\selectfont\bfseries\usebeamercolor[fg]{structure} Cảm ơn\par}
+        \vspace{0.1cm}
+        {\normalsize thầy và các bạn đã lắng nghe!\par}
+        \vfill
+        {\small Nhóm 05 -- SS004.R11\par}
+      \end{minipage}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \usebox{\tomtatbox}
+    \end{column}
+    \begin{column}{0.06\textwidth}\end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

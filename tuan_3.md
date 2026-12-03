@@ -10,7 +10,7 @@
 
 | STT | Thành viên | Việc chính | Trong buổi báo cáo |
 | --- | ---------- | ---------- | ------------------ |
-| 1 | Nguyễn Thịnh (nhóm trưởng) | Duyệt lần cuối slide và `docs/main.tex`, đồng bộ lên GitHub | Nhắc lịch, hỗ trợ trả lời câu hỏi |
+| 1 | Nguyễn Thịnh (nhóm trưởng) | Duyệt lần cuối slide và `docs/main/main.tex`, đồng bộ lên GitHub | Nhắc lịch, hỗ trợ trả lời câu hỏi |
 | 2 | Nguyễn Việt Lâm | Thuyết trình | Trình bày phần Thơ làm |
 | 3 | Trương Tấn Phát | Làm slide | Bấm máy |
 | 4 | Thái Trí Nhân | Thuyết trình | Trình bày phần Phát làm |
@@ -141,9 +141,9 @@ Với merge commit, `git show --cc` chỉ hiện những chỗ khác với cả 
 - [ ] Không còn trang mẫu, chữ và ảnh không tràn khỏi slide.
 - [ ] Mã commit, số PR, tên hàm và người phụ trách khớp với Git.
 - [ ] Đủ minh chứng từ Git, Trello, Slack, chữ trong ảnh đọc được.
-- [ ] Nói đúng rằng các lần merge đến `21d32e2` không có conflict. Nếu tuần 3 có conflict thì bổ sung vào slide và `docs/main.tex`, không gọi `c0ec0c2` là conflict.
+- [ ] Nói đúng rằng các lần merge đến `21d32e2` không có conflict. Nếu tuần 3 có conflict thì bổ sung vào slide và `docs/main/main.tex`, không gọi `c0ec0c2` là conflict.
 - [ ] Slide không có các phần GV tự chấm.
-- [ ] `docs/main.tex` khớp với nội dung slide.
+- [ ] `docs/main/main.tex` khớp với nội dung slide.
 - [ ] Tập thử trong khoảng 12 - 15 phút.
 
 ## Quy định
